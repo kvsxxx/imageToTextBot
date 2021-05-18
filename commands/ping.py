@@ -7,10 +7,10 @@ from discord_slash import SlashCommand, SlashContext
 
 def register(client: commands.Bot):
     slash: SlashCommand = client.slash
-    @slash.subcommand(base='bot', name="ping", description="Gibt ping zurück")
+    @slash.slash(name="ping", description="Gibt ping zurück", guild_ids=[814473329325899787])
     async def command(ctx: SlashContext):
         try:
-            await ctx.respond(eat=True)
+            await ctx.defer()
             x = current_milli_time()
             msg = await ctx.send("hmmm...")
             y = (current_milli_time() - x)

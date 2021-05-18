@@ -8,8 +8,7 @@ from os import path
 
 default_base = "bot"
 
-base = input("Command Gruppe (enter für standart base): ").lower().replace(" ", "_")
-base = base if base != "" else default_base
+base = input("Command Gruppe (enter für keine base): ").lower().replace(" ", "_")
 
 name = input("Befehlname: ").lower().replace(" ", "_")
 beschreibung = input("Beschreibung: ")
@@ -33,7 +32,7 @@ from discord_slash import SlashCommand, SlashContext
 
 def register(client: commands.Bot):
     slash: SlashCommand = client.slash
-    @slash.subcommand(base='{base}', name="{name}", description="{beschreibung}\""""
+    @slash.{'subcommand' if base != '' else 'slash'}({'base="{base}", ' if base != '' else ''}name="{name}", description="{beschreibung}\""""
     
 if len(args) > 0:
     s += """, options=["""
@@ -52,7 +51,7 @@ s += f"""
     async def command(ctx: SlashContext{argsString}):
         pass"""
 
-filePath = f"{path.dirname(path.abspath(__file__))}{path.sep}..{path.sep}commands{path.sep}sora_{name}.py"
+filePath = f"{path.dirname(path.abspath(__file__))}{path.sep}..{path.sep}commands{path.sep}{name}.py"
 if(path.exists(filePath)):
     print("Diese Datei existiert schon")
     exit()
