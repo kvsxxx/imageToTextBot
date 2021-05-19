@@ -32,12 +32,13 @@ def register(client: commands.Bot):
             }
         ], guild_ids=[814473329325899787])
     async def command(ctx: SlashContext, bild_link, bild_sprache = 'en', ziel_sprache = 'de'):
+        await ctx.defer()
         # Bildtext auslesen
         bildText = leseBild(bild_link, bild_sprache)
         # Bildtext übersetzen
         translated = trans.translate(bildText, dest=ziel_sprache, src=tesseractToTranslate(bild_sprache))
 
-        await ctx.send(embed=discord.Embed(description=f"**{TranslateToText(translated.src)}**\n```{bildText}```\n**{TranslateToText(translated.dest)}**\n```{translated.text}```", color=color).set_image(url=bild_link))
+        await ctx.send(embed=discord.Embed(color=color).add_field(name=TranslateToText(translated.src), value=f"```{bildText}```").add_field(name=TranslateToText(translated.dest), value=f"```{translated.text}```").set_image(url=bild_link).set_thumbnail(url=client.user.avatar_url))
 
 def tesseractToTranslate(sourceStr):
     if sourceStr == "eng":
