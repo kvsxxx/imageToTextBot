@@ -4,7 +4,7 @@ Discord Bot fürs Lesen und übersetzen von kleinen Bildern mit [tesseract](http
 # Vorbereitung
 
 
-**Die Vorbereitung kann übersprungen werden indem [`setup.bat`](./setup.bat) gestartet wird**
+**Die Vorbereitung kann übersprungen werden indem [`setup.py`](./setup.py) gestartet wird**
 
 Um alles nötige vorzubereiten sollten alle Packages in der requirements.txt Datei installiert werden
 
@@ -20,6 +20,28 @@ In die `.env` packst du dann dein Token und wenn du willst deine eigene Farbe re
 TOKEN=Dein Token
 COLOR=0xDeineFarbe
 ```
+
+Dann musst du tesseract entpacken. In dem [zip](./zip) Ordner ist tesseract gesplittet. Einfach zusammenjoinen und den `tesseract` Ordner dann zum [höchsten Ordner hier](./) verschieben
+
+Der Ordner vom Bot sollte dann ungefähr so aussehen:
+
+
+[`imageToTextBot`](./)
+|----
+    |----- [`bilder`](./bilder)
+                Die Bilder die runtergeladen werden zur übersetzung
+    |----- [`commands`](./commands)
+                Der Ordner mit den Befehlen
+    |----- [`docs`](./docs)
+                Dinge für die Readme hier
+    |----- [`tesseract`]
+                Tesseract executeables
+    |----- [`tools`](./tools)
+                Tools die in der Konsole ausgeführt werden können
+    |----- [~~`zip`~~](./zip)
+                Der Ordner sollte gelöscht werden nachdem tesseract entpackt wurde
+    |------ [`index.py`](./index.py)
+                ...
 
 # Discord Bot erstellen
 
