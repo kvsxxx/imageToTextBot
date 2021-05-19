@@ -32,19 +32,39 @@ Der Ordner vom Bot sollte dann ungefähr so aussehen:
 
 [`imageToTextBot`](./)
 |----- [`bilder`](./bilder)
+
             Die Bilder die runtergeladen werden zur übersetzung
+
+
 |----- [`commands`](./commands)
+
             Der Ordner mit den Befehlen
+
+
 |----- [`docs`](./docs)
+
             Dinge für die Readme hier
+
 |----- [`tesseract`]
+
             Tesseract executeables
+
+
 |----- [`tools`](./tools)
+
             Tools die in der Konsole ausgeführt werden können
+
+
 |----- [~~`zip`~~](./zip)
+
             Der Ordner sollte gelöscht werden nachdem tesseract entpackt wurde
+
+
 |------ [`index.py`](./index.py)
+
             ...
+
+
 
 # Discord Bot erstellen
 
