@@ -31,6 +31,7 @@ Der Ordner vom Bot sollte dann ungefähr so aussehen:
 
 
 [`imageToTextBot`](./)
+```
     |----- bilder
                 Die Bilder die runtergeladen werden zur übersetzung
     |----- commands
@@ -45,6 +46,7 @@ Der Ordner vom Bot sollte dann ungefähr so aussehen:
                 Der Ordner sollte gelöscht werden nachdem tesseract entpackt wurde
     |------ index.py
                 ...
+```
 
 # Discord Bot erstellen
 
