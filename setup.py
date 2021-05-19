@@ -1,6 +1,7 @@
 import os
 import shutil
 from zipfile import ZipFile
+from re import search
 
 #region requirements
 os.system('py -3 -m pip install -r requirements.txt')
@@ -12,12 +13,20 @@ os.rename('.env.sample', '.env')
 
 #region tesseract
 #region joining parts
-if os.name == "nt":
-    os.system('more ./zip/tesseract.zip.* > ./zip/tesseract.zip')
-elif os.name == 'posix':
-    os.system('cat /zip/tesseract.zip.* > /zip/tesseract.zip')
+zipContent = bytearray()
+for x in [file for file in os.listdir('zip') if search(r'tesseract.zip.0\d\d', file)]:
+    with open('zip\\' + x, 'rb') as f:
+        zipContent += f.read()
+        f.close()
+with open('zip\\tesseract.zip', 'wb') as f:
+    f.write(zipContent)
+    f.close()
 #endregion joining parts
-ZipFile("./zip/tesseract.zip", mode='r').extractall("./")
+
+with ZipFile('./zip/tesseract.zip', 'r') as zip:
+    for x in zip.infolist():
+        print(x.filename)
+        zip.extract(x, path='./')
 
 #region aufräumen
 shutil.rmtree("./zip/")
