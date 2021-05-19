@@ -4,7 +4,7 @@ Discord Bot fürs Lesen und übersetzen von kleinen Bildern mit [tesseract](http
 # Vorbereitung
 
 
-**Die Vorbereitung kann übersprungen werden indem [`setup.bat`](./setup.bat) gestartet wird
+**Die Vorbereitung kann übersprungen werden indem [`setup.bat`](./setup.bat) gestartet wird**
 
 Um alles nötige vorzubereiten sollten alle Packages in der requirements.txt Datei installiert werden
 
