@@ -6,6 +6,10 @@ Discord Bot fürs Lesen und übersetzen von kleinen Bildern mit [tesseract](http
 
 **Die Vorbereitung kann übersprungen werden indem [`setup.py`](./setup.py) gestartet wird**
 
+```cmd
+py -3 setup.py
+```
+
 Um alles nötige vorzubereiten sollten alle Packages in der requirements.txt Datei installiert werden
 
 ```cmd
